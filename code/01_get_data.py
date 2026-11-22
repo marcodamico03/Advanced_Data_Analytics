@@ -7,6 +7,7 @@ Needs a free FRED API key in .env (see README).
 import os
 import sys
 import time
+from getpass import getpass
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -119,6 +120,19 @@ def write_sources():
     pd.DataFrame(rows).to_csv(DATA_RAW / "sources.csv", index=False)
 
 
+def ask_for_key():
+    """No key in .env: ask for it once and save it there (.env is in .gitignore, so it never goes on GitHub)."""
+    if not sys.stdin.isatty():
+        sys.exit("FRED_API_KEY not found: write FRED_API_KEY=your_key in a file .env in the repository root (see README)")
+    print("No FRED API key found. You can get one for free at https://fredaccount.stlouisfed.org/apikeys")
+    key = getpass("Paste your key and press Enter (it stays hidden while you paste): ").strip()
+    if len(key) != 32 or not key.isalnum():
+        sys.exit("That does not look like a FRED key (32 letters and digits). Run the script again.")
+    (ROOT / ".env").write_text(f"FRED_API_KEY={key}\n")
+    print("Key saved in .env, next time it is read from there\n")
+    return key
+
+
 def main():
     # a freeze date in the future could still change
     if pd.Timestamp(FREEZE_DATE) >= pd.Timestamp(datetime.now(timezone.utc).date()):
@@ -126,8 +140,8 @@ def main():
 
     load_dotenv(ROOT / ".env")
     api_key = os.environ.get("FRED_API_KEY")
-    if not api_key:
-        sys.exit("FRED_API_KEY not found: put it in a file .env in the repository root (see README)")
+    if not api_key or api_key == "your_key_here":   # placeholder of .env.example
+        api_key = ask_for_key()
 
     DATA_RAW.mkdir(parents=True, exist_ok=True)
 
