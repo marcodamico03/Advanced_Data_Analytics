@@ -40,7 +40,7 @@ Still in the terminal, from the `Advanced_Data_Analytics` folder:
 python code/01_get_data.py
 ```
 
-The first time it will ask for your FRED key: paste it and press Enter. The key does not show while you paste, which is normal. The script saves it in a file called `.env`, so it never asks again. `.env` is excluded from git, so your key never ends up on GitHub.
+The first time it will ask for your FRED key: paste it and press Enter. The script saves it in a file called `.env`, so it never asks again. `.env` is excluded from git, so your key never ends up on GitHub.
 
 The download takes 3 to 5 minutes and fills `data/raw/`.
 

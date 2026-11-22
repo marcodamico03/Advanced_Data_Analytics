@@ -7,7 +7,6 @@ Needs a free FRED API key in .env (see README).
 import os
 import sys
 import time
-from getpass import getpass
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -125,11 +124,11 @@ def ask_for_key():
     if not sys.stdin.isatty():
         sys.exit("FRED_API_KEY not found: write FRED_API_KEY=your_key in a file .env in the repository root (see README)")
     print("No FRED API key found. You can get one for free at https://fredaccount.stlouisfed.org/apikeys")
-    key = getpass("Paste your key and press Enter (it stays hidden while you paste): ").strip()
+    key = input("Paste your key and press Enter: ").strip()
     if len(key) != 32 or not key.isalnum():
         sys.exit("That does not look like a FRED key (32 letters and digits). Run the script again.")
     (ROOT / ".env").write_text(f"FRED_API_KEY={key}\n")
-    print("Key saved in .env, next time it is read from there\n")
+    print(f"Key {key[:4]}...{key[-4:]} saved in .env, next time it is read from there\n")
     return key
 
 
