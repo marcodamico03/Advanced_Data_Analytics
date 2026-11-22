@@ -48,7 +48,7 @@ The download takes 3 to 5 minutes and fills `data/raw/`.
 
 ## Step 3: run the notebooks, in order
 
-Open JupyterLab (on your computer: `jupyter lab`), go to the `code/` folder and open the notebooks one by one. For each one, use *Kernel > Restart Kernel and Run All Cells*, and wait until it finishes before opening the next. Each notebook reads what the previous one saved, so the order matters.
+Open JupyterLab (on your computer: `jupyter lab`). In the file panel on the left, open the `Advanced_Data_Analytics` folder (on Nuvolos it is inside `/files`; click the refresh button if you do not see it), then the `code/` folder, and open the notebooks one by one. For each one, use *Kernel > Restart Kernel and Run All Cells*, and wait until it finishes before opening the next. Each notebook reads what the previous one saved, so the order matters.
 
 | Notebook | What it does | Time |
 |---|---|---|
