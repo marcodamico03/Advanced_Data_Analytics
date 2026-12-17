@@ -4,7 +4,7 @@ Marco D'Amico, Advanced Data Analytics, HEC Lausanne, autumn 2026.
 
 In 2022 stocks and US Treasuries fell together, and the usual hedge of a balanced portfolio stopped working. This project asks two things. First, could an investor have seen the change coming from macro data, using only the numbers that were actually published at the time and not today's revised ones? Second, would a risk-parity portfolio of stocks, bonds, gold and commodities have done better by using that information?
 
-The full answer is in `paper_marco_d'amico.pdf`, and the presentation can be found at the following link: https://drive.google.com/file/d/1tgFVlSQatQmYyPhhBhkojG9yCuWjX3Z6/view?usp=sharing. 
+The full answer is in `paper.pdf`, and the presentation can be found at the following link: https://drive.google.com/file/d/1tgFVlSQatQmYyPhhBhkojG9yCuWjX3Z6/view?usp=sharing. 
 The short answer is "a little, and not enough to matter".
 
 ## What you need
@@ -95,7 +95,7 @@ code/helpers.py         functions used by more than one stage
 data/raw/               downloaded data (only the public part is on GitHub)
 data/processed/         created by the notebooks, not on GitHub
 figures/, tables/       created by 06_figures.ipynb
-paper.pdf, recording.mp4
+paper.pdf
 ```
 
 The AI tools I used are declared in the appendix of the paper.
